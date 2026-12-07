@@ -65,6 +65,22 @@ I built tiny-terminal as part of teaching my 3-year-old computational thinking t
 
 MIT
 
+## Deploy
+
+Static site on GitHub Pages with the custom domain `tiny-terminal.com` (pinned
+by `CNAME`; the domain is Cloudflare-proxied, so `http://` serves 200 with no
+HTTPS redirect — a DNS-level fact, not fixable in-repo). Branch-based Pages
+from `main`, no workflow file. `sitemap.xml` and `robots.txt` are committed
+and cover the two pages (`/` and `/es/`); keep them in sync if pages change.
+
+## EN/ES parity (important)
+
+`es/index.html` is the full Spanish translation and must mirror every EN
+feature: the parent panel, the EN↔ES toggle in both titlebars, the Made-by
+attribution, copy-link, and the Plausible hostname guard (so local copies and
+previews never send analytics). Change EN → port the same change to ES in the
+same commit; the ES page having missing features has been a real bug before.
+
 ## Usage measurement
 
 The main page sends three fixed Plausible event names on tiny-terminal.com only:
