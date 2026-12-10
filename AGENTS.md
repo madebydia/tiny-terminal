@@ -38,3 +38,14 @@ offline. A full Spanish version lives at `/es/`.
   "60 STEM activities" exactly — no "+"). If you change a number, verify it
   against the source (buildwithyourkid.com/12-weeks).
 - No accounts, no ads, no cookies by design.
+
+## Sitekeeper handoff notes (2026-12-09)
+
+- The three Plausible custom-event goals (First Input, Parent Panel Opened, Related Work
+  Click) must exist in the Plausible dashboard; the site fires the events regardless, so
+  if the goals were never created there, the data lands nowhere. Verify before assuming
+  analytics is healthy.
+- This repo's one repeated mistake is process, not code: a 2026-11-23 fix initially
+  pushed without `git add`-ing its new ES files, so the live site didn't change. Confirm
+  `git status` is clean before pushing, and re-verify the live page (Pages builds fail
+  silently).
