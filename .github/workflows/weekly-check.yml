@@ -5,6 +5,9 @@ on:
     - cron: "23 14 * * 4"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   SITE_URL: https://tiny-terminal.com/
 
