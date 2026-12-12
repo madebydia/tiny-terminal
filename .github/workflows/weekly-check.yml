@@ -44,7 +44,9 @@ jobs:
               pass
           with fetch(BASE) as r:
               home = r.read().decode('utf-8', 'replace')
-          from urllib.parse import urljoin
+          from urllib.parse import urljoin, urlparse
+          # preconnect and dns-prefetch hints point at bare hosts, not pages, so don't check them
+          home = re.sub(r'<link\b[^>]*\brel=["\']?[^"\'>]*(?:preconnect|dns-prefetch)[^>]*>', '', home, flags=re.I)
           urls |= {urljoin(BASE, m) for m in re.findall(r'(?:href|src)="(https?://[^"]+|/[^"]*)"', home)}
           urls = {u.split('#')[0] for u in urls if u.startswith('http') and not u.startswith('mailto')}
           urls = sorted(urls)[:200]
@@ -52,6 +54,9 @@ jobs:
           for u in urls:
               st = status(u)
               if isinstance(st, int) and st < 400:
+                  continue
+              if st in (403, 429) and (urlparse(u).hostname or '').lower() in ('x.com', 'www.x.com', 'twitter.com', 'www.twitter.com'):
+                  print("WARN", u, st, "(x.com/twitter.com block automated checks; not a failure)")
                   continue
               bad.append((u, st))
               print("FAIL", u, st)
